@@ -1,0 +1,33 @@
+<html>
+<head>
+    <title>Churn Rate Calculator</title>
+</head>
+<body>
+
+    <h1 align="center">Churn Rate Calculator</h1>
+    <h2 align="center">M Nithish(26011090)</h2>
+
+    <form method="POST" action="">
+        {% csrf_token %}
+
+        <label>Lost customer count:</label>
+        <input type="text" name="Customerlost" value="{{ culo }}">
+
+        <br><br>
+
+        <label>Initial Customer count:</label>
+        <input type="text" name="Initialcustomer" value="{{ incu }}">
+
+        <br><br>
+
+        <input type="submit" value="Calculate">
+
+        <br><br>
+
+        <label>Churn Rate:</label>
+        <input type="text" value="{{ Churn_Rate }}" readonly>
+
+    </form>
+
+</body>
+</html>
