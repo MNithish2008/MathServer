@@ -46,69 +46,62 @@ Publish the website in Localhost.
 vbuy.html
 <html>
 <head>
-    <title>Churn Rate Calculator</title>
+     <title>CHURN RATE CALCULATOR</title>
 </head>
 <body>
-
-    <h1 align="center">Churn Rate Calculator</h1>
+    <h1 align="center">CHURN RATE CALCULATOR</h1>
     <h2 align="center">M Nithish(26011090)</h2>
+     <form method="POST">
+    {% csrf_token %}
 
-    <form method="POST" action="">
-        {% csrf_token %}
+    <label>Lost customer count:</label>
+    <input type="text" name="Customerlost" value="{{culo}}"><br><br>
 
-        <label>Lost customer count:</label>
-        <input type="text" name="Customerlost" value="{{ culo }}">
+    <label>InitialCustomer count:</label>
+    <input type="text" name="Initialcustomer" value="{{incu}}"><br><br>
 
-        <br><br>
+    <input type="submit" value="Calculate"><br><br>
 
-        <label>Initial Customer count:</label>
-        <input type="text" name="Initialcustomer" value="{{ incu }}">
-
-        <br><br>
-
-        <input type="submit" value="Calculate">
-
-        <br><br>
-
-        <label>Churn Rate:</label>
-        <input type="text" value="{{ Churn_Rate }}" readonly>
-
-    </form>
-
+    <label>Churn Rate:</label>
+    <input type="text" value="{{churnrate}}"><br><br>
+</form>
 </body>
 </html>
 
 views.py
 from django.shortcuts import render
 
-def Churn_Rate(request):
-    context = {'Churn_Rate': '', 'incu': '', 'culo': ''}
+def churn_rate(request):
+    churnrate = 0
+    incu = 0
+    culo = 0
 
     if request.method == 'POST':
-        try:
-            incu = float(request.POST.get('Initialcustomer') or 0)
-            culo = float(request.POST.get('Customerlost') or 0)
-        except ValueError:
-            incu = culo = 0
+        incu = float(request.POST.get('Initialcustomer', 0))
+        culo = float(request.POST.get('Customerlost', 0))
 
-        churn = (culo / incu) * 100 if incu > 0 else 0
-        print("Initialcustomer count =", incu)
-        print("Customerlost count =", culo)
-        print("Churn Rate =", churn)
+        if incu > 0:
+            churnrate = (culo / incu) * 100
+        else:
+            churnrate = 0
 
-        context = {'Churn_Rate': round(churn, 2), 'incu': incu, 'culo': culo}
+        print("Initialcustomer =", incu)
+        print("Customerlost =", culo)
+        print("Churn rate =", churnrate)
 
-    return render(request, 'vbuy/vbuy.html', context)
+    return render(request, 'vbuy/vbuy.html', {
+        'incu': incu,
+        'culo': culo,
+        'churnrate': round(churnrate, 2)
+    })
 
 urls.py
+
 from django.contrib import admin
 from django.urls import path
 from vbuy import views
 
-urlpatterns = [
-    path('admin/', admin.site.urls),
-    path('', views.Churn_Rate, name='churnrate'),
-]
+urlpatterns = [path('', views.churn_rate, name='churn_rate'),]
 ```
 
 ## OUTPUT - SERVER SIDE:
