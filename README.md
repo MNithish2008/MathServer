@@ -109,6 +109,6 @@ urlpatterns = [path('', views.churn_rate, name='churn_rate'),]
 
 ## OUTPUT - WEBPAGE:
 
-![alt text](image-1.png)
+![alt text](image-2.png)
 ## RESULT:
 The the web page to calculate Churn Rate using server-side scripts is created successfully.
